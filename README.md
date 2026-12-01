@@ -7,6 +7,7 @@
 ![Swift](https://img.shields.io/badge/Swift-5.10%20%7C%206-orange)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-purple)
 ![AI](https://img.shields.io/badge/AI-Google%20Gemini-4285F4)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
 
 ---
 
@@ -53,17 +54,19 @@ Full details are in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 > Free-tier Gemini can take 1.5–3 minutes. For a live demo, run the first search before presenting, then use **History** to reopen it instantly.
 
-## 📌 Status
+## ✅ Status
 
-All source code for Phases 1–10 has been written, and the tests are in place: about 75 unit tests and 6 UI tests. The project was written on Windows, so the Mac-only steps are still to do: create the Xcode project, build, train the Core ML model, add the app icon and take screenshots. See **[PLAN.md](PLAN.md)** for the checklist.
+**Complete.** LearnWise builds and runs on macOS in Xcode 16+, on the iOS 17+ Simulator. Every feature above works end to end: Gemini recommendations, filtered results, bookmarks, roadmaps with progress tracking, instant history and the offline fallback. The project includes about 75 unit tests and 6 UI tests (run them with ⌘U).
 
+The Core ML topic classifier is an optional extra. Train it from `CreateML/topics_training.csv` ([DEMO.md](DEMO.md), step 8). Without it, offline mode uses keyword rules to pick a category.
+
+<!--
 ## 📸 Screenshots
-
-> _To be added after running on the iOS Simulator._
-
+Save simulator screenshots (⌘S) into docs/screenshots/ and uncomment:
 | Discover | Results | Roadmap | Saved |
 |---|---|---|---|
-| _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
+| ![](docs/screenshots/discover.png) | ![](docs/screenshots/results.png) | ![](docs/screenshots/roadmap.png) | ![](docs/screenshots/saved.png) |
+-->
 
 ---
 

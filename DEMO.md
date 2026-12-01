@@ -2,7 +2,7 @@
 
 Use this the first time you run LearnWise on a Mac. It takes about 15 minutes, plus Xcode's download time if Xcode isn't installed yet.
 
-> **Status:** all the app logic (models, Gemini, link checking, offline mode, view models) was compiled with Swift 6 and passed 64 unit tests on Windows. The SwiftUI screens and SwiftData storage can only be compiled on a Mac, so **step 4 is the real first check**. If Xcode shows an error there, see [Troubleshooting](#-troubleshooting).
+> LearnWise builds and runs on macOS with Xcode 16+. If anything goes wrong along the way, see [Troubleshooting](#-troubleshooting).
 
 ---
 
@@ -12,7 +12,7 @@ Use this the first time you run LearnWise on a Mac. It takes about 15 minutes, p
 |---|---|
 | Mac | macOS 14 Sonoma or later |
 | Xcode | **16 or later** (free on the Mac App Store) |
-| Gemini key | The one in your Windows `.env` file (`GEMINI_API_KEY=...`). Copy it somewhere you can paste it on the Mac. |
+| Gemini key | Free from [Google AI Studio](https://aistudio.google.com/app/apikey). Optional: without it the app runs on the offline catalog. |
 
 The first time you open Xcode, let it install its components. If it asks for an **iOS Simulator** runtime, download it (Xcode → Settings → Components → iOS).
 
@@ -59,10 +59,7 @@ In Xcode's toolbar, check that the scheme says **LearnWise**, then pick a simula
 
 Press **⌘B** and wait for **"Build Succeeded"**.
 
-- ✅ **Succeeded:** go on to step 5.
-- ❌ **Errors:** open the Issue Navigator (⌘5), click the first red error, and copy the error text and file name. See [Troubleshooting](#-troubleshooting), or paste it to Claude to fix.
-
-> Yellow **warnings** are fine and don't stop the app running.
+If the build fails, it's almost always the Xcode version or a missing simulator runtime; see [Troubleshooting](#-troubleshooting).
 
 ## 5. Run the Tests (⌘U)
 
@@ -150,7 +147,6 @@ The app works without this, using keyword rules. It's a nice extra for the viva.
 
 | Problem | Fix |
 |---|---|
-| **Build errors in a SwiftUI or SwiftData file** | These files couldn't be compiled on Windows, so a small fix may be needed. Copy the exact error, file and line from the Issue Navigator (⌘5) and paste it to Claude. |
 | `No such module 'SwiftData'`, or `'@Previewable' is unavailable` | Your Xcode is too old. Update to **Xcode 16+**. |
 | **"Signing for LearnWise requires a development team"** | This only appears for a real iPhone. Select the **LearnWise** target → **Signing & Capabilities** → **Team** → choose your Apple ID (Add Account if needed). The simulator needs no team. |
 | **Settings shows the Gemini key as Missing** | Check that `LearnWise/Config/Secrets.xcconfig` exists and has `GEMINI_API_KEY = yourkey` with no quotes. Then **Product → Clean Build Folder** (⇧⌘K) and run again. |
@@ -165,7 +161,7 @@ The app works without this, using keyword rules. It's a nice extra for the viva.
 
 ## 💾 Save Your Mac Changes
 
-If you fix anything on the Mac, push it back so Windows gets it too:
+If you change anything on the Mac, push it to GitHub:
 
 ```bash
 git add -A

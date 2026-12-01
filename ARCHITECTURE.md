@@ -506,7 +506,6 @@ _Optional extension:_ a lightweight `HEAD` request (timeout 3 s) to drop any URL
   let category = model?.predictedLabel(for: topic) ?? keywordCategory(for: topic) ?? "General"
   ```
   Without the model, keyword rules decide (for example, "linear algebra" → Math, "tcp" → Systems). Both paths are behind the `TopicClassifying` protocol, so tests can supply a fixed category.
-- **Also used online:** to tag history items with a category and pick a section icon.
 
 ---
 
