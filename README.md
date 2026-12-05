@@ -183,9 +183,9 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full design and **[PLAN.md](P
 
 ## 👥 Team
 
-| Name | Roll No. | Role |
+| Name |  | Role |
 |---|---|---|
-| _Your Name_ | _xxxx_ | iOS Developer |
+| Shail Shaji |  | iOS Developer |
 
 **Course:** iOS Development Mini-Project, Final Year (LY)
 **Institute:** K. J. Somaiya
